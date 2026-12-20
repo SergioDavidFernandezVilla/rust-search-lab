@@ -1,0 +1,459 @@
+{
+  "queries": 12,
+  "vus": 2,
+  "duration_s_per_run": 10,
+  "documents": 5000,
+  "model": {
+    "model": "cross-encoder/ms-marco-MiniLM-L6-v2",
+    "revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+    "device": "cpu"
+  },
+  "ranking": {
+    "bm25": {
+      "rows": [
+        {
+          "query": "how can field workers save changes without a connection",
+          "ids": [
+            "case-1-2",
+            "case-4-2",
+            "case-11-2",
+            "case-5-2",
+            "case-5-3"
+          ],
+          "ndcg5": 0.3373519727104165,
+          "recall5": 0.5,
+          "reciprocal_rank5": 1.0
+        },
+        {
+          "query": "how to keep repeated message delivery from recording twice",
+          "ids": [
+            "case-2-1",
+            "case-6-1",
+            "case-7-2",
+            "case-5-2",
+            "case-10-2"
+          ],
+          "ndcg5": 0.7871546029909718,
+          "recall5": 0.5,
+          "reciprocal_rank5": 1.0
+        },
+        {
+          "query": "offline edits collide with an updated server revision",
+          "ids": [
+            "case-3-2",
+            "case-1-1",
+            "case-8-3",
+            "case-3-3",
+            "case-1-3"
+          ],
+          "ndcg5": 0.3373519727104165,
+          "recall5": 0.5,
+          "reciprocal_rank5": 1.0
+        },
+        {
+          "query": "restore the previous healthy version after a bad release",
+          "ids": [
+            "case-4-2",
+            "case-3-2",
+            "case-9-2",
+            "case-1-2",
+            "case-4-1"
+          ],
+          "ndcg5": 0.641864940605065,
+          "recall5": 1.0,
+          "reciprocal_rank5": 1.0
+        },
+        {
+          "query": "measure the slow tail of requests during a load test",
+          "ids": [
+            "case-5-2",
+            "case-9-2",
+            "case-5-3",
+            "case-3-2",
+            "case-4-2"
+          ],
+          "ndcg5": 0.3373519727104165,
+          "recall5": 0.5,
+          "reciprocal_rank5": 1.0
+        },
+        {
+          "query": "remove unready applications from service endpoints",
+          "ids": [
+            "case-6-2",
+            "case-1-3",
+            "case-11-2",
+            "case-5-2",
+            "case-6-1"
+          ],
+          "ndcg5": 0.641864940605065,
+          "recall5": 1.0,
+          "reciprocal_rank5": 1.0
+        },
+        {
+          "query": "save an event intent atomically with a database write",
+          "ids": [
+            "case-7-2",
+            "case-4-2",
+            "case-3-3",
+            "case-2-1",
+            "case-8-1"
+          ],
+          "ndcg5": 0.3373519727104165,
+          "recall5": 0.5,
+          "reciprocal_rank5": 1.0
+        },
+        {
+          "query": "retain committed documents after abrupt program termination",
+          "ids": [
+            "case-8-2",
+            "case-8-1",
+            "case-10-2",
+            "case-8-3",
+            "case-7-3"
+          ],
+          "ndcg5": 0.8339912323981488,
+          "recall5": 1.0,
+          "reciprocal_rank5": 1.0
+        },
+        {
+          "query": "recover from a lost response without writing another record",
+          "ids": [
+            "case-4-2",
+            "case-9-2",
+            "case-9-1",
+            "case-5-2",
+            "case-6-2"
+          ],
+          "ndcg5": 0.606422698504514,
+          "recall5": 1.0,
+          "reciprocal_rank5": 0.5
+        },
+        {
+          "query": "search ranking balances repeated words and length",
+          "ids": [
+            "case-10-2",
+            "case-8-1",
+            "case-8-3",
+            "case-10-3",
+            "case-10-1"
+          ],
+          "ndcg5": 0.641864940605065,
+          "recall5": 1.0,
+          "reciprocal_rank5": 1.0
+        },
+        {
+          "query": "keep application data when a container is recreated",
+          "ids": [
+            "case-11-2",
+            "case-4-2",
+            "case-11-1",
+            "case-6-1",
+            "case-9-1"
+          ],
+          "ndcg5": 0.7309292742059024,
+          "recall5": 1.0,
+          "reciprocal_rank5": 1.0
+        },
+        {
+          "query": "reconcile edits on the same lines from two branches",
+          "ids": [
+            "case-3-2",
+            "case-12-2",
+            "case-12-1",
+            "case-9-1",
+            "case-6-2"
+          ],
+          "ndcg5": 0.606422698504514,
+          "recall5": 1.0,
+          "reciprocal_rank5": 0.5
+        }
+      ],
+      "ndcg5": 0.5699936016050761,
+      "recall5": 0.7916666666666666,
+      "reciprocal_rank5": 0.9166666666666666
+    },
+    "hybrid": {
+      "rows": [
+        {
+          "query": "how can field workers save changes without a connection",
+          "ids": [
+            "case-1-2",
+            "case-10-3",
+            "case-6-2",
+            "case-10-2",
+            "case-4-2"
+          ],
+          "ndcg5": 0.3373519727104165,
+          "recall5": 0.5,
+          "reciprocal_rank5": 1.0
+        },
+        {
+          "query": "how to keep repeated message delivery from recording twice",
+          "ids": [
+            "case-2-2",
+            "case-7-2",
+            "case-2-1",
+            "case-10-2",
+            "case-6-1"
+          ],
+          "ndcg5": 0.7309292742059024,
+          "recall5": 1.0,
+          "reciprocal_rank5": 1.0
+        },
+        {
+          "query": "offline edits collide with an updated server revision",
+          "ids": [
+            "case-3-2",
+            "case-1-1",
+            "case-12-2",
+            "case-12-1",
+            "case-3-1"
+          ],
+          "ndcg5": 0.641864940605065,
+          "recall5": 1.0,
+          "reciprocal_rank5": 1.0
+        },
+        {
+          "query": "restore the previous healthy version after a bad release",
+          "ids": [
+            "case-4-2",
+            "case-4-1",
+            "case-9-2",
+            "case-3-3",
+            "case-1-1"
+          ],
+          "ndcg5": 0.8339912323981488,
+          "recall5": 1.0,
+          "reciprocal_rank5": 1.0
+        },
+        {
+          "query": "measure the slow tail of requests during a load test",
+          "ids": [
+            "case-5-2",
+            "case-5-3",
+            "case-5-1",
+            "case-6-1",
+            "case-9-2"
+          ],
+          "ndcg5": 0.7309292742059024,
+          "recall5": 1.0,
+          "reciprocal_rank5": 1.0
+        },
+        {
+          "query": "remove unready applications from service endpoints",
+          "ids": [
+            "case-6-2",
+            "case-1-2",
+            "case-6-1",
+            "case-1-3",
+            "case-11-2"
+          ],
+          "ndcg5": 0.7309292742059024,
+          "recall5": 1.0,
+          "reciprocal_rank5": 1.0
+        },
+        {
+          "query": "save an event intent atomically with a database write",
+          "ids": [
+            "case-7-2",
+            "case-3-3",
+            "case-7-1",
+            "case-2-1",
+            "case-8-1"
+          ],
+          "ndcg5": 0.7309292742059024,
+          "recall5": 1.0,
+          "reciprocal_rank5": 1.0
+        },
+        {
+          "query": "retain committed documents after abrupt program termination",
+          "ids": [
+            "case-8-1",
+            "case-8-2",
+            "case-7-3",
+            "case-3-1",
+            "case-7-2"
+          ],
+          "ndcg5": 1.0,
+          "recall5": 1.0,
+          "reciprocal_rank5": 1.0
+        },
+        {
+          "query": "recover from a lost response without writing another record",
+          "ids": [
+            "case-9-2",
+            "case-9-1",
+            "case-1-2",
+            "case-8-1",
+            "case-2-2"
+          ],
+          "ndcg5": 0.8339912323981488,
+          "recall5": 1.0,
+          "reciprocal_rank5": 1.0
+        },
+        {
+          "query": "search ranking balances repeated words and length",
+          "ids": [
+            "case-10-2",
+            "case-10-1",
+            "case-8-3",
+            "case-10-3",
+            "case-8-1"
+          ],
+          "ndcg5": 0.8339912323981488,
+          "recall5": 1.0,
+          "reciprocal_rank5": 1.0
+        },
+        {
+          "query": "keep application data when a container is recreated",
+          "ids": [
+            "case-11-1",
+            "case-11-2",
+            "case-6-3",
+            "case-6-1",
+            "case-9-2"
+          ],
+          "ndcg5": 1.0,
+          "recall5": 1.0,
+          "reciprocal_rank5": 1.0
+        },
+        {
+          "query": "reconcile edits on the same lines from two branches",
+          "ids": [
+            "case-12-2",
+            "case-12-1",
+            "case-1-1",
+            "case-3-1",
+            "case-3-2"
+          ],
+          "ndcg5": 0.8339912323981488,
+          "recall5": 1.0,
+          "reciprocal_rank5": 1.0
+        }
+      ],
+      "ndcg5": 0.7699082449776405,
+      "recall5": 0.9583333333333334,
+      "reciprocal_rank5": 1.0
+    }
+  },
+  "k6": {
+    "bm25": [
+      {
+        "requests": 65471,
+        "rps": 6547.09,
+        "p95_ms": 0.501,
+        "fallback": 0
+      },
+      {
+        "requests": 65456,
+        "rps": 6545.4,
+        "p95_ms": 0.502,
+        "fallback": 0
+      },
+      {
+        "requests": 63826,
+        "rps": 6382.56,
+        "p95_ms": 0.502,
+        "fallback": 0
+      }
+    ],
+    "hybrid": [
+      {
+        "requests": 149,
+        "rps": 14.75,
+        "p95_ms": 164.877,
+        "fallback": 0
+      },
+      {
+        "requests": 154,
+        "rps": 15.3,
+        "p95_ms": 159.803,
+        "fallback": 0
+      },
+      {
+        "requests": 150,
+        "rps": 14.85,
+        "p95_ms": 165.978,
+        "fallback": 0
+      }
+    ]
+  },
+  "p95_median_ms": {
+    "bm25": 0.502,
+    "hybrid": 164.877
+  },
+  "fallback": [
+    {
+      "query": "how can field workers save changes without a connection",
+      "mode": "bm25_fallback",
+      "matches_bm25": true,
+      "ms": 1.994
+    },
+    {
+      "query": "how to keep repeated message delivery from recording twice",
+      "mode": "bm25_fallback",
+      "matches_bm25": true,
+      "ms": 142.135
+    },
+    {
+      "query": "offline edits collide with an updated server revision",
+      "mode": "bm25_fallback",
+      "matches_bm25": true,
+      "ms": 138.519
+    },
+    {
+      "query": "restore the previous healthy version after a bad release",
+      "mode": "bm25_fallback",
+      "matches_bm25": true,
+      "ms": 138.504
+    },
+    {
+      "query": "measure the slow tail of requests during a load test",
+      "mode": "bm25_fallback",
+      "matches_bm25": true,
+      "ms": 139.19
+    },
+    {
+      "query": "remove unready applications from service endpoints",
+      "mode": "bm25_fallback",
+      "matches_bm25": true,
+      "ms": 139.503
+    },
+    {
+      "query": "save an event intent atomically with a database write",
+      "mode": "bm25_fallback",
+      "matches_bm25": true,
+      "ms": 139.803
+    },
+    {
+      "query": "retain committed documents after abrupt program termination",
+      "mode": "bm25_fallback",
+      "matches_bm25": true,
+      "ms": 139.745
+    },
+    {
+      "query": "recover from a lost response without writing another record",
+      "mode": "bm25_fallback",
+      "matches_bm25": true,
+      "ms": 122.228
+    },
+    {
+      "query": "search ranking balances repeated words and length",
+      "mode": "bm25_fallback",
+      "matches_bm25": true,
+      "ms": 139.945
+    },
+    {
+      "query": "keep application data when a container is recreated",
+      "mode": "bm25_fallback",
+      "matches_bm25": true,
+      "ms": 138.19
+    },
+    {
+      "query": "reconcile edits on the same lines from two branches",
+      "mode": "bm25_fallback",
+      "matches_bm25": true,
+      "ms": 138.538
+    }
+  ]
+}
