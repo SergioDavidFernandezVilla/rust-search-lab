@@ -75,3 +75,12 @@ docker build --target test .
 Use Grafana k6 1.0.0 to reproduce the recorded runs. The harness opens an
 isolated temporary index under `target/` and terminates only its own server
 process. It does not contact AWS or require cloud credentials.
+
+## Optional local reranker
+
+The API can rerank the BM25 shortlist with a PyTorch cross-encoder and LangChain.
+On 12 separate synthetic queries, nDCG@5 increased from 0.570 to 0.770 and
+Recall@5 from 79.17% to 95.83%. At two k6 virtual users, median p95 rose from
+0.502 ms to 164.877 ms. After stopping the reranker, all 12 requests preserved
+the BM25 result order. See the [reranker guide and benchmark](docs/reranker.md)
+for reproduction commands and the index schema change.

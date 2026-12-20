@@ -20,7 +20,10 @@ use tantivy::{
     schema::{Field, IndexRecordOption, STORED, STRING, Schema, TEXT, Value},
 };
 
+mod rerank;
+
 const SAFE_ID: usize = 80;
+const CANDIDATES: usize = 12;
 
 #[derive(Serialize, Deserialize)]
 struct Entry {
@@ -35,10 +38,13 @@ struct Hit {
     title: String,
     category: String,
     score: f32,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    rerank_score: Option<f32>,
 }
 #[derive(Serialize)]
 struct Results {
     total: usize,
+    ranking: &'static str,
     hits: Vec<Hit>,
 }
 #[derive(Serialize)]
@@ -51,6 +57,7 @@ struct Search {
     category: Option<String>,
     limit: Option<usize>,
     offset: Option<usize>,
+    rank: Option<String>,
 }
 
 struct AppError(StatusCode, &'static str);
@@ -77,13 +84,14 @@ struct Engine {
     title: Field,
     body: Field,
     category: Field,
+    reranker: Option<rerank::Reranker>,
 }
 impl Engine {
     fn open(path: &Path) -> Result<Self, Box<dyn std::error::Error>> {
         let mut fields = Schema::builder();
         let id = fields.add_text_field("id", STRING | STORED);
         let title = fields.add_text_field("title", TEXT | STORED);
-        let body = fields.add_text_field("body", TEXT);
+        let body = fields.add_text_field("body", TEXT | STORED);
         let category = fields.add_text_field("category", STRING | STORED);
         std::fs::create_dir_all(path)?;
         let index = Index::open_or_create(MmapDirectory::open(path)?, fields.build())?;
@@ -100,6 +108,7 @@ impl Engine {
             title,
             body,
             category,
+            reranker: None,
         })
     }
     fn upsert(&self, entries: Vec<Entry>) -> Result<Accepted, AppError> {
@@ -143,6 +152,16 @@ impl Engine {
     fn search(&self, params: Search) -> Result<Results, AppError> {
         let limit = params.limit.unwrap_or(10);
         let offset = params.offset.unwrap_or(0);
+        let hybrid = match params.rank.as_deref() {
+            None | Some("bm25") => false,
+            Some("hybrid") => true,
+            _ => return Err(AppError::bad("rank must be bm25 or hybrid")),
+        };
+        if hybrid && offset.saturating_add(limit) > CANDIDATES {
+            return Err(AppError::bad(
+                "hybrid results are limited to the first 12 hits",
+            ));
+        }
         if params.q.trim().is_empty()
             || params.q.len() > 256
             || !(1..=50).contains(&limit)
@@ -172,10 +191,15 @@ impl Engine {
         let (ranked, total) = reader
             .search(
                 &query,
-                &(TopDocs::with_limit(limit).and_offset(offset), Count),
+                &(
+                    TopDocs::with_limit(if hybrid { CANDIDATES } else { limit })
+                        .and_offset(if hybrid { 0 } else { offset }),
+                    Count,
+                ),
             )
             .map_err(AppError::internal)?;
         let mut hits = Vec::new();
+        let mut candidates = Vec::new();
         for (score, address) in ranked {
             let doc: TantivyDocument = reader.doc(address).map_err(AppError::internal)?;
             let get = |field| {
@@ -184,14 +208,44 @@ impl Engine {
                     .unwrap_or("")
                     .to_owned()
             };
+            if hybrid && self.reranker.is_some() {
+                candidates.push(rerank::Candidate {
+                    id: get(self.id),
+                    title: get(self.title),
+                    body: get(self.body).chars().take(1200).collect(),
+                });
+            }
             hits.push(Hit {
                 id: get(self.id),
                 title: get(self.title),
                 category: get(self.category),
                 score,
+                rerank_score: None,
             });
         }
-        Ok(Results { total, hits })
+        let ranking = if !hybrid || hits.is_empty() {
+            "bm25"
+        } else if let Some(order) = self
+            .reranker
+            .as_ref()
+            .and_then(|service| service.rank(&params.q, &candidates))
+        {
+            hits.sort_by_key(|hit| order[&hit.id].0);
+            for hit in &mut hits {
+                hit.rerank_score = Some(order[&hit.id].1);
+            }
+            "hybrid"
+        } else {
+            "bm25_fallback"
+        };
+        if hybrid {
+            hits = hits.into_iter().skip(offset).take(limit).collect();
+        }
+        Ok(Results {
+            total,
+            ranking,
+            hits,
+        })
     }
 }
 fn token(value: &str) -> bool {
@@ -219,11 +273,21 @@ async fn index(
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let directory = std::env::var("INDEX_DIR").unwrap_or_else(|_| "index".to_string());
+    let directory = std::env::var("INDEX_DIR").unwrap_or_else(|_| "index-v2".to_string());
     let port = std::env::var("PORT")
         .unwrap_or_else(|_| "18769".to_string())
         .parse::<u16>()?;
-    let engine = Arc::new(Engine::open(Path::new(&directory))?);
+    let mut engine = Engine::open(Path::new(&directory))?;
+    if let Ok(endpoint) = std::env::var("RERANK_URL") {
+        engine.reranker = Some(
+            tokio::task::spawn_blocking(move || {
+                rerank::Reranker::new(endpoint)
+                    .map_err(|error| std::io::Error::other(error.to_string()))
+            })
+            .await??,
+        );
+    }
+    let engine = Arc::new(engine);
     let app = Router::new()
         .route("/health", get(|| async { "ok" }))
         .route("/search", get(query))
@@ -252,6 +316,7 @@ mod tests {
             category: None,
             limit: None,
             offset: None,
+            rank: None,
         }
     }
     #[test]
