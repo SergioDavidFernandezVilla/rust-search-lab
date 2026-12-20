@@ -20,6 +20,29 @@ cargo run --release
 Each document has `id`, `title`, `body` and `category` string fields.
 Set `INDEX_DIR` to use a different directory and `PORT` to override 18769.
 
+## Index lifecycle and API examples
+
+From another terminal, index one record and read it back.
+
+```sh
+curl --fail http://127.0.0.1:18769/health
+curl --fail -X PUT http://127.0.0.1:18769/documents \
+  -H 'Content-Type: application/json' \
+  --data '[{"id":"guide-1","title":"Offline search","body":"A local index survives process restarts.","category":"guide"}]'
+curl --fail 'http://127.0.0.1:18769/search?q=search&category=guide&limit=5'
+```
+
+The writer serializes updates, replaces any existing document with the same ID,
+commits the batch, and reloads the reader before acknowledging success.
+An invalid batch fails validation before applying changes. Restart against the
+same `INDEX_DIR` to reopen committed data. Use a fresh directory when changing
+the schema. Search returns 400 for malformed queries and out-of-range paging
+parameters. Limits are 1–50 hits and offsets are 0–1,000.
+
+Rankings use BM25 with a title boost. The category filter is exact. Offset
+pagination can shift between requests when documents change. The development
+API has no login or public-server deployment configuration.
+
 ## Local benchmark
 
 | Measurement | Result |
