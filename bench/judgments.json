@@ -1,0 +1,86 @@
+[
+  {
+    "q": "offline incident recovery",
+    "grades": {
+      "case-1-1": 3,
+      "case-1-2": 2
+    }
+  },
+  {
+    "q": "kafka duplicate delivery",
+    "grades": {
+      "case-2-1": 3,
+      "case-2-2": 2
+    }
+  },
+  {
+    "q": "sqlite conflict resolution",
+    "grades": {
+      "case-3-1": 3,
+      "case-3-2": 2
+    }
+  },
+  {
+    "q": "rolling deployment rollback",
+    "grades": {
+      "case-4-1": 3,
+      "case-4-2": 2
+    }
+  },
+  {
+    "q": "latency percentile k6",
+    "grades": {
+      "case-5-1": 3,
+      "case-5-2": 2
+    }
+  },
+  {
+    "q": "kubernetes readiness probe",
+    "grades": {
+      "case-6-1": 3,
+      "case-6-2": 2
+    }
+  },
+  {
+    "q": "postgres transaction outbox",
+    "grades": {
+      "case-7-1": 3,
+      "case-7-2": 2
+    }
+  },
+  {
+    "q": "search index restart",
+    "grades": {
+      "case-8-1": 3,
+      "case-8-2": 2
+    }
+  },
+  {
+    "q": "http idempotency retry",
+    "grades": {
+      "case-9-1": 3,
+      "case-9-2": 2
+    }
+  },
+  {
+    "q": "bm25 term frequency",
+    "grades": {
+      "case-10-1": 3,
+      "case-10-2": 2
+    }
+  },
+  {
+    "q": "docker persistent volume",
+    "grades": {
+      "case-11-1": 3,
+      "case-11-2": 2
+    }
+  },
+  {
+    "q": "git conflict merge",
+    "grades": {
+      "case-12-1": 3,
+      "case-12-2": 2
+    }
+  }
+]

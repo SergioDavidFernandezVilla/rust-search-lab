@@ -1,0 +1,363 @@
+{
+  "documents": 5000,
+  "curated_documents": 36,
+  "queries": 12,
+  "k6_virtual_users": 20,
+  "k6_seconds_per_run": 12,
+  "ranking": [
+    {
+      "query": "offline incident recovery",
+      "bm25": [
+        "case-1-1",
+        "case-1-3",
+        "case-3-3",
+        "case-3-2"
+      ],
+      "distinct_terms": [
+        "case-1-1",
+        "case-1-3",
+        "case-3-2",
+        "case-3-3"
+      ],
+      "bm25_metrics": {
+        "ndcg5": 0.7871546029909718,
+        "recall5": 0.5,
+        "reciprocal_rank5": 1.0
+      },
+      "distinct_terms_metrics": {
+        "ndcg5": 0.7871546029909718,
+        "recall5": 0.5,
+        "reciprocal_rank5": 1.0
+      }
+    },
+    {
+      "query": "kafka duplicate delivery",
+      "bm25": [
+        "case-2-1",
+        "case-2-3",
+        "case-2-2",
+        "case-9-2",
+        "noise-2964"
+      ],
+      "distinct_terms": [
+        "case-2-1",
+        "case-2-2",
+        "case-2-3",
+        "case-7-2",
+        "case-9-2"
+      ],
+      "bm25_metrics": {
+        "ndcg5": 0.95583058934618,
+        "recall5": 1.0,
+        "reciprocal_rank5": 1.0
+      },
+      "distinct_terms_metrics": {
+        "ndcg5": 1.0,
+        "recall5": 1.0,
+        "reciprocal_rank5": 1.0
+      }
+    },
+    {
+      "query": "sqlite conflict resolution",
+      "bm25": [
+        "case-3-1",
+        "case-3-3",
+        "case-12-1",
+        "case-1-1",
+        "case-3-2"
+      ],
+      "distinct_terms": [
+        "case-3-1",
+        "case-1-1",
+        "case-12-1",
+        "case-3-2",
+        "case-3-3"
+      ],
+      "bm25_metrics": {
+        "ndcg5": 0.9176601606601069,
+        "recall5": 1.0,
+        "reciprocal_rank5": 1.0
+      },
+      "distinct_terms_metrics": {
+        "ndcg5": 0.9324441894571632,
+        "recall5": 1.0,
+        "reciprocal_rank5": 1.0
+      }
+    },
+    {
+      "query": "rolling deployment rollback",
+      "bm25": [
+        "case-4-1",
+        "case-4-3"
+      ],
+      "distinct_terms": [
+        "case-4-1",
+        "case-4-3"
+      ],
+      "bm25_metrics": {
+        "ndcg5": 0.7871546029909718,
+        "recall5": 0.5,
+        "reciprocal_rank5": 1.0
+      },
+      "distinct_terms_metrics": {
+        "ndcg5": 0.7871546029909718,
+        "recall5": 0.5,
+        "reciprocal_rank5": 1.0
+      }
+    },
+    {
+      "query": "latency percentile k6",
+      "bm25": [
+        "case-5-1",
+        "case-5-2",
+        "case-5-3"
+      ],
+      "distinct_terms": [
+        "case-5-1",
+        "case-5-2",
+        "case-5-3"
+      ],
+      "bm25_metrics": {
+        "ndcg5": 1.0,
+        "recall5": 1.0,
+        "reciprocal_rank5": 1.0
+      },
+      "distinct_terms_metrics": {
+        "ndcg5": 1.0,
+        "recall5": 1.0,
+        "reciprocal_rank5": 1.0
+      }
+    },
+    {
+      "query": "kubernetes readiness probe",
+      "bm25": [
+        "case-6-1",
+        "case-6-3",
+        "case-6-2",
+        "case-4-1"
+      ],
+      "distinct_terms": [
+        "case-6-1",
+        "case-6-3",
+        "case-4-1",
+        "case-6-2"
+      ],
+      "bm25_metrics": {
+        "ndcg5": 0.95583058934618,
+        "recall5": 1.0,
+        "reciprocal_rank5": 1.0
+      },
+      "distinct_terms_metrics": {
+        "ndcg5": 0.9324441894571632,
+        "recall5": 1.0,
+        "reciprocal_rank5": 1.0
+      }
+    },
+    {
+      "query": "postgres transaction outbox",
+      "bm25": [
+        "case-7-1",
+        "case-7-3",
+        "case-1-1",
+        "case-7-2"
+      ],
+      "distinct_terms": [
+        "case-7-1",
+        "case-7-3",
+        "case-1-1",
+        "case-7-2"
+      ],
+      "bm25_metrics": {
+        "ndcg5": 0.9324441894571632,
+        "recall5": 1.0,
+        "reciprocal_rank5": 1.0
+      },
+      "distinct_terms_metrics": {
+        "ndcg5": 0.9324441894571632,
+        "recall5": 1.0,
+        "reciprocal_rank5": 1.0
+      }
+    },
+    {
+      "query": "search index restart",
+      "bm25": [
+        "case-8-1",
+        "case-8-3",
+        "case-10-3",
+        "case-6-3",
+        "case-12-2"
+      ],
+      "distinct_terms": [
+        "case-8-1",
+        "case-10-3",
+        "case-12-2",
+        "case-6-3",
+        "case-8-3"
+      ],
+      "bm25_metrics": {
+        "ndcg5": 0.7871546029909718,
+        "recall5": 0.5,
+        "reciprocal_rank5": 1.0
+      },
+      "distinct_terms_metrics": {
+        "ndcg5": 0.7871546029909718,
+        "recall5": 0.5,
+        "reciprocal_rank5": 1.0
+      }
+    },
+    {
+      "query": "http idempotency retry",
+      "bm25": [
+        "case-9-1",
+        "case-9-3",
+        "case-5-1"
+      ],
+      "distinct_terms": [
+        "case-9-1",
+        "case-5-1",
+        "case-9-3"
+      ],
+      "bm25_metrics": {
+        "ndcg5": 0.7871546029909718,
+        "recall5": 0.5,
+        "reciprocal_rank5": 1.0
+      },
+      "distinct_terms_metrics": {
+        "ndcg5": 0.7871546029909718,
+        "recall5": 0.5,
+        "reciprocal_rank5": 1.0
+      }
+    },
+    {
+      "query": "bm25 term frequency",
+      "bm25": [
+        "case-10-1",
+        "case-10-2"
+      ],
+      "distinct_terms": [
+        "case-10-1",
+        "case-10-2"
+      ],
+      "bm25_metrics": {
+        "ndcg5": 1.0,
+        "recall5": 1.0,
+        "reciprocal_rank5": 1.0
+      },
+      "distinct_terms_metrics": {
+        "ndcg5": 1.0,
+        "recall5": 1.0,
+        "reciprocal_rank5": 1.0
+      }
+    },
+    {
+      "query": "docker persistent volume",
+      "bm25": [
+        "case-11-1",
+        "case-11-3",
+        "case-8-2"
+      ],
+      "distinct_terms": [
+        "case-11-1",
+        "case-11-3",
+        "case-8-2"
+      ],
+      "bm25_metrics": {
+        "ndcg5": 0.7871546029909718,
+        "recall5": 0.5,
+        "reciprocal_rank5": 1.0
+      },
+      "distinct_terms_metrics": {
+        "ndcg5": 0.7871546029909718,
+        "recall5": 0.5,
+        "reciprocal_rank5": 1.0
+      }
+    },
+    {
+      "query": "git conflict merge",
+      "bm25": [
+        "case-12-1",
+        "case-3-1",
+        "case-12-3"
+      ],
+      "distinct_terms": [
+        "case-12-1",
+        "case-12-3",
+        "case-3-1"
+      ],
+      "bm25_metrics": {
+        "ndcg5": 0.7871546029909718,
+        "recall5": 0.5,
+        "reciprocal_rank5": 1.0
+      },
+      "distinct_terms_metrics": {
+        "ndcg5": 0.7871546029909718,
+        "recall5": 0.5,
+        "reciprocal_rank5": 1.0
+      }
+    }
+  ],
+  "relevance": {
+    "bm25": {
+      "ndcg5": 0.8737244288962884,
+      "recall5": 0.75,
+      "reciprocal_rank5": 1.0
+    },
+    "distinct_terms": {
+      "ndcg5": 0.8766883488597768,
+      "recall5": 0.75,
+      "reciprocal_rank5": 1.0
+    }
+  },
+  "k6": [
+    {
+      "rps": 44765.51,
+      "requests": 537215,
+      "ms": {
+        "med": 0.336,
+        "p(95)": 1.004,
+        "p(99)": 1.04
+      },
+      "passed_checks": 537215
+    },
+    {
+      "rps": 45365.99,
+      "requests": 544397,
+      "ms": {
+        "med": 0.352,
+        "p(95)": 1.004,
+        "p(99)": 1.026
+      },
+      "passed_checks": 544397
+    },
+    {
+      "rps": 45142.41,
+      "requests": 541710,
+      "ms": {
+        "med": 0.387,
+        "p(95)": 1.004,
+        "p(99)": 1.026
+      },
+      "passed_checks": 541710
+    }
+  ],
+  "recovery": [
+    {
+      "restart_to_verified_ms": 511.04,
+      "visible_count": 5001,
+      "latest_commit": true,
+      "stale_version_removed": true
+    },
+    {
+      "restart_to_verified_ms": 510.05,
+      "visible_count": 5001,
+      "latest_commit": true,
+      "stale_version_removed": true
+    },
+    {
+      "restart_to_verified_ms": 564.01,
+      "visible_count": 5001,
+      "latest_commit": true,
+      "stale_version_removed": true
+    }
+  ]
+}

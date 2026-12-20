@@ -1,0 +1,218 @@
+[
+  {
+    "id": "case-1-1",
+    "title": "Offline incident recovery",
+    "body": "Store edits in SQLite and replay the outbox after connectivity returns.",
+    "category": "incident-workflows"
+  },
+  {
+    "id": "case-1-2",
+    "title": "Recovering disconnected field tickets",
+    "body": "Persist work on the device after a network outage; a queue uploads each ticket when the service returns.",
+    "category": "incident-workflows"
+  },
+  {
+    "id": "case-1-3",
+    "title": "Incident dashboard outage",
+    "body": "View incident counts and service status during an outage.",
+    "category": "incident-workflows"
+  },
+  {
+    "id": "case-2-1",
+    "title": "Kafka duplicate delivery",
+    "body": "An idempotent inbox reduces redelivery to one persisted receipt per event.",
+    "category": "event-processing"
+  },
+  {
+    "id": "case-2-2",
+    "title": "Deduplicating replayed broker events",
+    "body": "Record a unique message ID in the consumer before acknowledging Kafka messages.",
+    "category": "event-processing"
+  },
+  {
+    "id": "case-2-3",
+    "title": "Kafka partition assignment",
+    "body": "Consumer group membership and cooperative partition rebalancing.",
+    "category": "event-processing"
+  },
+  {
+    "id": "case-3-1",
+    "title": "SQLite conflict resolution",
+    "body": "Compare versions and ask the user which edits to retain.",
+    "category": "data-consistency"
+  },
+  {
+    "id": "case-3-2",
+    "title": "Choosing the server revision",
+    "body": "When offline edits collide, keep the remote revision or rebase the local edit on SQLite.",
+    "category": "data-consistency"
+  },
+  {
+    "id": "case-3-3",
+    "title": "SQLite backup recovery",
+    "body": "Copy the database with the backup interface before restoring a snapshot.",
+    "category": "data-consistency"
+  },
+  {
+    "id": "case-4-1",
+    "title": "Rolling deployment rollback",
+    "body": "Stop the rollout and restore the prior image when readiness checks fail.",
+    "category": "service-delivery"
+  },
+  {
+    "id": "case-4-2",
+    "title": "Revert a broken release",
+    "body": "Switch back to a known digest when production health deteriorates.",
+    "category": "service-delivery"
+  },
+  {
+    "id": "case-4-3",
+    "title": "Rolling deployment strategy",
+    "body": "Describe surge and unavailable replica limits during updates.",
+    "category": "service-delivery"
+  },
+  {
+    "id": "case-5-1",
+    "title": "k6 latency percentile",
+    "body": "Measure p95 HTTP request duration at a fixed number of concurrent virtual users.",
+    "category": "load-testing"
+  },
+  {
+    "id": "case-5-2",
+    "title": "Interpreting tail latency",
+    "body": "Use a percentile to summarize the slowest requests from a Grafana k6 run.",
+    "category": "load-testing"
+  },
+  {
+    "id": "case-5-3",
+    "title": "k6 request throughput",
+    "body": "Count requests per second over a steady load window.",
+    "category": "load-testing"
+  },
+  {
+    "id": "case-6-1",
+    "title": "Kubernetes readiness probe",
+    "body": "Keep traffic away from a pod until the application is ready to accept requests.",
+    "category": "containers"
+  },
+  {
+    "id": "case-6-2",
+    "title": "Routing around unready pods",
+    "body": "A readiness condition removes the workload from service endpoints.",
+    "category": "containers"
+  },
+  {
+    "id": "case-6-3",
+    "title": "Kubernetes liveness probe",
+    "body": "Restart the container if the process becomes unhealthy.",
+    "category": "containers"
+  },
+  {
+    "id": "case-7-1",
+    "title": "Postgres transaction outbox",
+    "body": "Commit the business record and its pending event in one transaction.",
+    "category": "event-processing"
+  },
+  {
+    "id": "case-7-2",
+    "title": "Atomic publication intent",
+    "body": "Use an outbox row in PostgreSQL to retain delivery intent during broker downtime.",
+    "category": "event-processing"
+  },
+  {
+    "id": "case-7-3",
+    "title": "Postgres transaction isolation",
+    "body": "Review the difference between read committed and repeatable read.",
+    "category": "event-processing"
+  },
+  {
+    "id": "case-8-1",
+    "title": "Search index restart",
+    "body": "Open existing index files after an abrupt process stop, then query a committed record.",
+    "category": "search"
+  },
+  {
+    "id": "case-8-2",
+    "title": "Preserving committed documents",
+    "body": "Reopen the persistent directory and verify the latest indexed replacement.",
+    "category": "search"
+  },
+  {
+    "id": "case-8-3",
+    "title": "Search indexing throughput",
+    "body": "Benchmark bulk indexing throughput with synthetic documents.",
+    "category": "search"
+  },
+  {
+    "id": "case-9-1",
+    "title": "HTTP idempotency retry",
+    "body": "Reuse the same operation identifier when the first response is lost.",
+    "category": "service-delivery"
+  },
+  {
+    "id": "case-9-2",
+    "title": "Replaying requests safely",
+    "body": "Return the previous result instead of writing a duplicate record when the client resends it.",
+    "category": "service-delivery"
+  },
+  {
+    "id": "case-9-3",
+    "title": "HTTP timeout configuration",
+    "body": "Set the client timeout to cap the time spent waiting for a response.",
+    "category": "service-delivery"
+  },
+  {
+    "id": "case-10-1",
+    "title": "BM25 term frequency",
+    "body": "Rank terms using frequency saturation and document length normalization.",
+    "category": "search"
+  },
+  {
+    "id": "case-10-2",
+    "title": "Scoring short and long documents",
+    "body": "A term repeated many times yields diminishing ranking returns in BM25.",
+    "category": "search"
+  },
+  {
+    "id": "case-10-3",
+    "title": "Search exact phrase",
+    "body": "Find a literal text phrase after analyzing its tokens.",
+    "category": "search"
+  },
+  {
+    "id": "case-11-1",
+    "title": "Docker persistent volume",
+    "body": "Mount application data outside the writable container layer.",
+    "category": "containers"
+  },
+  {
+    "id": "case-11-2",
+    "title": "Data across container recreation",
+    "body": "Keep a named mount when discarding a service container.",
+    "category": "containers"
+  },
+  {
+    "id": "case-11-3",
+    "title": "Docker build cache",
+    "body": "Reuse cached image layers to reduce rebuild time.",
+    "category": "containers"
+  },
+  {
+    "id": "case-12-1",
+    "title": "Git conflict merge",
+    "body": "Resolve both edits in the same hunk before completing the merge.",
+    "category": "service-delivery"
+  },
+  {
+    "id": "case-12-2",
+    "title": "Reconciling two change sets",
+    "body": "Inspect an unmerged index, edit the shared line and commit the result.",
+    "category": "service-delivery"
+  },
+  {
+    "id": "case-12-3",
+    "title": "Git fast forward",
+    "body": "Advance a branch pointer when there are no divergent commits.",
+    "category": "service-delivery"
+  }
+]
